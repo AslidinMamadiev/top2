@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web3 DApp</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🔗 Web3 DApp</h1>
+            <div class="wallet-info">
+                <button id="connectBtn" class="btn-primary">Connect Wallet</button>
+                <div id="walletStatus" class="wallet-status hidden">
+                    <p>Address: <span id="walletAddress">-</span></p>
+                    <p>Network: <span id="networkName">-</span></p>
+                    <button id="disconnectBtn" class="btn-secondary">Disconnect</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Wallet Selection Modal -->
+            <div id="walletModal" class="modal hidden">
+                <div class="modal-content">
+                    <h2>Select Wallet</h2>
+                    <div class="wallet-options">
+                        <button class="wallet-btn" data-wallet="metamask">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask">
+                            MetaMask
+                        </button>
+                        <button class="wallet-btn" data-wallet="walletconnect">
+                            <img src="https://avatars.githubusercontent.com/u/37784886" alt="WalletConnect">
+                            WalletConnect
+                        </button>
+                        <button class="wallet-btn" data-wallet="coinbase">
+                            <img src="https://avatars.githubusercontent.com/u/18732972" alt="Coinbase">
+                            Coinbase Wallet
+                        </button>
+                    </div>
+                    <button class="btn-secondary" onclick="document.getElementById('walletModal').classList.add('hidden')">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Contract Data Section -->
+            <section class="section">
+                <h2>📊 Contract Data</h2>
+                <div class="contract-data">
+                    <div class="data-item">
+                        <label>Contract Address:</label>
+                        <input type="text" id="contractAddress" placeholder="0x..." readonly>
+                    </div>
+                    <div class="data-item">
+                        <label>Contract Balance:</label>
+                        <input type="text" id="contractBalance" placeholder="Loading..." readonly>
+                    </div>
+                    <button id="readBtn" class="btn-primary" disabled>Read Contract Data</button>
+                    <div id="readOutput" class="output hidden">
+                        <h3>Contract Data:</h3>
+                        <pre id="readOutputContent"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interact with Contract Section -->
+            <section class="section">
+                <h2>⚙️ Interact with Contract</h2>
+                <form id="contractForm" class="form-group">
+                    <div class="form-item">
+                        <label for="inputValue">Input Value:</label>
+                        <input type="text" id="inputValue" placeholder="Enter value" required>
+                    </div>
+                    <div class="form-item">
+                        <label for="functionSelect">Select Function:</label>
+                        <select id="functionSelect">
+                            <option value="setValue">setValue (set data)</option>
+                            <option value="setValue">setValue (set data)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="submitBtn" disabled>Send Transaction</button>
+                </form>
+
+                <!-- Transaction Status -->
+                <div id="txStatus" class="tx-status hidden">
+                    <h3>Transaction Status</h3>
+                    <div id="statusContent" class="status-badge">
+                        <span id="statusText">Pending...</span>
+                    </div>
+                    <div id="txDetails" class="tx-details">
+                        <p>Tx Hash: <span id="txHash" class="mono">-</span></p>
+                        <p>Status: <span id="statusBadge" class="status-badge status-pending">Pending</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transaction History -->
+            <section class="section">
+                <h2>📜 Transaction History</h2>
+                <div id="txHistory" class="tx-history">
+                    <p class="empty-state">No transactions yet</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Connected to: <span id="networkInfo">Sepolia Testnet</span></p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.ethers.org/v6/ethers.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@walletconnect/ethereum-provider@latest"></script>
+    <script src="app.js"></script>
+</body>
+</html>
